@@ -29,7 +29,7 @@ The model is instructed to preserve clinically relevant information, avoid inven
 3. Load Qwen2.5-1.5B-Instruct.
 4. Apply parameter-efficient QLoRA fine-tuning.
 5. Evaluate the base and fine-tuned models on the same validation set.
-6. Export the selected adapter as a quantized GGUF model.
+6. Export the selected fine-tuned model as a quantized GGUF model.
 
 ## Dataset
 
@@ -39,9 +39,9 @@ The model is instructed to preserve clinically relevant information, avoid inven
 | Validation | 20 |
 | Test | 120 |
 
-The test records were not used for training.
+The test records were not used for training or model selection.
 
-Dataset: ACI-BENCH.
+**Dataset:** ACI-BENCH.
 
 ## Fine-tuning configuration
 
@@ -59,19 +59,38 @@ Dataset: ACI-BENCH.
 
 ## Evaluation results
 
-Recorded results on 20 validation examples:
+The base and fine-tuned models were evaluated on the same 20 validation examples.
 
 | Metric | Base model | Fine-tuned model |
 |---|---:|---:|
-| Valid JSON | 95% | 90% |
-| Five-field schema compliance | 40% | 85% |
-| ROUGE-L | 0.1487 | 0.1813 |
+| Valid JSON | 100% | 75% |
+| Five-field schema compliance | 40% | 70% |
 
-Fine-tuning improved five-field schema compliance by 45 percentage points and ROUGE-L by 0.0326.
+### Field-wise schema compliance
 
-JSON validity decreased slightly, showing that fine-tuning did not improve every metric.
+| Field | Base model | Fine-tuned model |
+|---|---:|---:|
+| Chief complaint | 95% | 75% |
+| History | 65% | 70% |
+| Medications | 65% | 70% |
+| Assessment | 65% | 70% |
+| Plan | 50% | 70% |
 
-These are structural and text-similarity metrics, not clinical accuracy measurements.
+Fine-tuning improved overall five-field schema compliance from 40% to 70%. However, valid JSON generation decreased from 100% to 75%, and performance varied across individual fields.
+
+### GGUF inference evaluation
+
+The exported Q4_K_M GGUF model was evaluated separately on 20 validation examples.
+
+| Metric | Result |
+|---|---:|
+| Raw JSON syntax validity | 95% |
+| Raw schema compliance | 90% |
+| Schema compliance after newline repair | 95% |
+
+One output contained literal newlines inside JSON strings and could be repaired. Another produced incorrect data types for some fields, demonstrating that valid JSON syntax alone does not guarantee schema compliance.
+
+These results measure structural formatting and text similarity, not clinical factual accuracy.
 
 Detailed evaluation evidence is available in the [`evaluation/`](./evaluation/) directory.
 
