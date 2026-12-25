@@ -7,3 +7,4 @@ accelerate
 bitsandbytes
 unsloth
 rouge-score
+huggingface_hub
