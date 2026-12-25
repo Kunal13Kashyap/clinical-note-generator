@@ -1,14 +1,15 @@
+
 {
-    "total_examples": 20,
-    "raw_json_syntax_valid": 19,
-    "raw_json_syntax_valid_percent": 95.0,
-    "raw_schema_compliant": 18,
-    "raw_schema_compliant_percent": 90.0,
-    "schema_compliant_after_newline_repair": 19,
-    "schema_compliant_after_newline_repair_percent": 95.0,
-    "failed_examples": {
-        "1": "Literal newlines inside a JSON string",
-        "13": "history generated as an object and plan generated as an array"
-    },
-    "note": "Structural evaluation only; clinical factual accuracy was not established."
+  "total_examples": 20,
+  "raw_json_syntax_valid": 19,
+  "raw_json_syntax_valid_percent": 95.0,
+  "raw_schema_compliant": 18,
+  "raw_schema_compliant_percent": 90.0,
+  "schema_compliant_after_newline_repair": 19,
+  "schema_compliant_after_newline_repair_percent": 95.0,
+  "failed_examples": {
+    "1": "Literal newlines inside a JSON string",
+    "13": "history generated as an object and plan generated as an array"
+  },
+  "note": "Structural evaluation only; clinical factual accuracy was not established."
 }
